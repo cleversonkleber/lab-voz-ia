@@ -1,0 +1,63 @@
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: lab-asterisk
+    restart: unless-stopped
+    # network_mode: host evita dor de cabeça com portas RTP dinâmicas e NAT no SIP
+    network_mode: host
+    volumes:
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf:z
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf:z
+      - ./asterisk/modules.conf:/etc/asterisk/modules.conf:z
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: lab-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Descomente o bloco abaixo se tiver GPU NVIDIA configurada com nvidia-container-toolkit
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  whisper:
+    image: fedirz/faster-whisper-server:latest-cpu
+    container_name: lab-whisper-stt
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    environment:
+      - WHISPER__MODEL=Systran/faster-whisper-small
+      - WHISPER__INFERENCE_DEVICE=cpu
+      - WHISPER__COMPUTE_TYPE=int8
+    volumes:
+      - whisper_cache:/root/.cache/huggingface
+
+  piper:
+    image: ghcr.io/matatonic/openedai-speech:latest
+    container_name: lab-piper-tts
+    restart: unless-stopped
+    ports:
+      - "8002:8000"
+    environment:
+      - TTS_HOME=/app/voices
+      - HF_HOME=/app/voices
+      # Voz padrão em Português (Brasil) no Piper
+      - DEFAULT_VOICE=pt_BR-faber-medium
+    volumes:
+      - piper_voices:/app/voices
+      - piper_config:/app/config
+
+volumes:
+  ollama_data:
+  whisper_cache:
+  piper_voices:
+  piper_config:
+
