@@ -68,8 +68,6 @@ sudo firewall-cmd --add-port=10000-20000/udp --permanent
 sudo firewall-cmd --reload
 ```
 
-````
-
 ### 3. Subir os Containers Docker
 
 Na raiz do projeto (`~/area_dev/lab-voz-ia`), inicie os serviços:
@@ -129,6 +127,7 @@ rtp_symmetric=yes
 force_rport=yes
 rewrite_contact=yes
 
+https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/
 ```
 
 Recarregue o módulo PJSIP caso faça alterações:
@@ -190,4 +189,3 @@ docker exec lab-asterisk asterisk -rx "pjsip show contacts"
 - **Spring AI (Ollama & Audio APIs):** [Spring AI Reference Documentation](https://docs.spring.io/spring-ai/reference/)
 - **Faster-Whisper (STT):** [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper)
 - **Piper TTS & OpenedAI-Speech:** [rhasspy/piper](https://github.com/rhasspy/piper) | [matatonic/openedai-speech](https://github.com/matatonic/openedai-speech)
-````
