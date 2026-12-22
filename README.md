@@ -9,7 +9,7 @@ O projeto simula uma arquitetura moderna de **URA Cognitiva / BYO-AI (Bring Your
 
 ## Arquitetura do Sistema
 
-```text
+
 [Softphone Celular / Desktop (Ramal 1002)]
        │  SIP (UDP 5060) + RTP (UDP 10000-20000, ulaw/alaw)
        ▼
@@ -23,7 +23,7 @@ O projeto simula uma arquitetura moderna de **URA Cognitiva / BYO-AI (Bring Your
        │        └── Tool Calling (opcional) ──► AsteriskAriClient (HTTP :8088)
        └── 4. VoiceAgentService ──► Piper TTS pt_BR-faber-medium (HTTP :8002/v1)
 
-```
+
 
 ---
 
