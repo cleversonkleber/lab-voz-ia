@@ -193,9 +193,3 @@ docker exec lab-asterisk asterisk -rx "pjsip show contacts"
 * **Spring AI (Ollama & Audio APIs):** [Spring AI Reference Documentation](https://docs.spring.io/spring-ai/reference/)
 * **Faster-Whisper (STT):** [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper)
 * **Piper TTS & OpenedAI-Speech:** [rhasspy/piper](https://github.com/rhasspy/piper) | [matatonic/openedai-speech](https://github.com/matatonic/openedai-speech)
-
-```
-
-Você pode salvar esse conteúdo diretamente na raiz do projeto executando `cat << 'EOF' > ~/area_dev/lab-voz-ia/README.md`, colando o bloco acima e finalizando com `EOF`, depois fazer o `git add README.md`, `git commit -m "docs: add step-by-step lab README"` e `git push`.
-
-```
